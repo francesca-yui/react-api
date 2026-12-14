@@ -1,3 +1,6 @@
+body {
+  background-color: #f5f5f5;
+}
 
 #root {
   padding: 2rem 1rem;
@@ -8,16 +11,24 @@
   margin-bottom: 2rem;
 }
 
-.actresses {
+.cast-section {
+  margin-bottom: 3rem;
+}
+
+.cast-section > h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.cast-list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 260px));
   gap: 2rem;
   justify-content: center;
 }
 
-/* Layout responsive */
 @media (max-width: 620px) {
-  .actresses {
+  .cast-list {
     grid-template-columns: minmax(0, 260px);
   }
 }

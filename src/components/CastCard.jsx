@@ -1,7 +1,7 @@
-import './ActressCard.css';
+import './CastCard.css';
 
-export const ActressCard = ({ actress: { name, birth_year, nationality, awards, image,  }}) => (
-  <div className="actress-card">
+export const CastCard = ({ person: { name, birth_year, nationality, biography,  awards, image,  }}) => (
+  <div className="cast-card">
     <div className="pic">
       <img src={image} alt={name} />
     </div>
@@ -10,13 +10,14 @@ export const ActressCard = ({ actress: { name, birth_year, nationality, awards, 
       <h2>{name}</h2>
       <p>Birth: {birth_year}</p>
       <p>Nationality: {nationality}</p>
+      <p>Biography: {biography}</p>
 
       <div className="awards">
         {awards.map(award => (
           <span key={award}>{award}</span>
         ))}
       </div>
-
+      
       </div>
 
   </div>

@@ -1,35 +1,70 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
-import { ActressCard } from './components/ActressCard';
+import { CastCard } from './components/CastCard';
+
 import './App.css';
 
-const ENDPOINT = 'https://lanciweb.github.io/demo/api/actresses/';
+const ACTRESSES_URL = 'https://lanciweb.github.io/demo/api/actresses/';
+const ACTORS_URL = 'https://lanciweb.github.io/demo/api/actors/';
 
 export const App = () => {
 
-  const [actresses, setActresses] = useState ([]);
+  const [actresses, setActresses] = useState([]);
+  const [actors, setActors] = useState([]);
 
   useEffect(() => {
-    axios.get(ENDPOINT)
-    .then(res => {
-      console.log(res);
-      console.log(res.data);
-      setActresses(res.data);
-    });
+
+    axios.get(ACTRESSES_URL)
+      .then(res => {
+        console.log(res.data);
+        setActresses(res.data);
+      })
+      .catch(err => {
+        console.error(err);
+      });
+
+    axios.get(ACTORS_URL)
+      .then(res => {
+        console.log(res.data);
+        setActors(res.data);
+      })
+      .catch(err => {
+        console.error(err);
+      });
+
   }, []);
 
   return (
     <>
-    <h1>Cast Fetching</h1>
+      <h1>Cast Fetching</h1>
 
-    <div className="actresses">
-      {actresses.map(actress => (
-        <ActressCard
-        key={actress.id}
-        actress={actress}
-        />
-      ))}
-    </div>
+      <section className="cast-section">
+        <h2>Actresses</h2>
+
+        <div className="cast-list">
+          {actresses.map(actress => (
+            <CastCard
+              key={actress.id}
+              person={actress}
+            />
+          ))}
+
+        </div>
+      </section>
+
+      <section className="cast-section">
+        <h2>Actors</h2>
+
+        <div className="cast-list">
+          {actors.map(actor => (
+            <CastCard
+              key={actor.id}
+              person={actor}
+            />
+          ))}
+
+        </div>
+      </section>
 
     </>
   );
