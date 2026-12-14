@@ -1,0 +1,23 @@
+#root {
+  padding: 1rem;
+}
+
+#root h1 {
+  text-align: center;
+  margin-bottom: 1.5 rem;
+}
+
+.actresses {
+  display: grid;
+  grid-template-colums: repeat(1, 2fr);
+  gap: 1rem;
+  max-width: 816px;
+  margin: 0 auto;
+  justify-items: center;
+}
+
+@media (max-width: 720px) {
+  .characters {
+    grid-template-columns: 1fr;
+  }
+}
