@@ -1,15 +1,23 @@
 import './ActressCard.css';
 
-export const ActressCard = ({ actress: { name, birth_year, nationality, known_for, image,  }}) => (
+export const ActressCard = ({ actress: { name, birth_year, nationality, awards, image,  }}) => (
   <div className="actress-card">
     <div className="pic">
       <img src={image} alt={name} />
     </div>
+
     <div className="info">
       <h2>{name}</h2>
-      <p>{birth_year}</p>
-      <p>{nationality}</p>
-      <p>{known_for}</p>
-    </div>
+      <p>Birth: {birth_year}</p>
+      <p>Nationality: {nationality}</p>
+
+      <div className="awards">
+        {awards.map(award => (
+          <span key={award}>{award}</span>
+        ))}
+      </div>
+
+      </div>
+
   </div>
 );
