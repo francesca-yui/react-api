@@ -27,6 +27,36 @@ body {
   justify-content: center;
 }
 
+
+.filters {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.filters button {
+  background-color: #e9e9e9;
+  color: #333333;
+  border: none;
+  border-radius: 2rem;
+  padding: .75rem 1.5rem;
+  font-size: .9rem;
+  cursor: pointer;
+}
+
+.filters button:hover {
+  background-color: #333333;
+  color: white;
+}
+
+.filters button.active {
+  background-color: #333333;
+  color: white;
+}
+
 @media (max-width: 620px) {
   .cast-list {
     grid-template-columns: minmax(0, 260px);

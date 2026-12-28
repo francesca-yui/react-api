@@ -13,6 +13,7 @@ export const App = () => {
 
   const [actresses, setActresses] = useState([]);
   const [actors, setActors] = useState([]);
+  const [category, setCategory] = useState('all');
 
   useEffect(() => {
 
@@ -35,41 +36,54 @@ export const App = () => {
       });
 
   }, []);
-    
+
+  let filteredCast = [...actresses, ...actors];
+
+  if (category === 'actresses') {
+    filteredCast = actresses;
+  }
+
+  if (category === 'actors') {
+    filteredCast = actors;
+  }
+
   return (
     <>
       <h1>Cast Fetching</h1>
 
-      <section className="cast-section">
+      <div className="filters">
+        <button
+        className={category === 'all' ? 'active' : ''} 
+        onClick={() => setCategory('all')}
+        >
+          All
+        </button>
 
-        <h2>Actresses</h2>
-        <div className="cast-list">
+        <button 
+        className={category === 'all' ? 'active' : ''} 
+        onClick={() => setCategory('actresses')}
+        >
+          Actresses
+        </button>
 
-          {actresses.map(actress => (
-            <CastCard
-              key={actress.id}
-              person={actress}
-            />
-          ))}
-
-        </div>
-      </section>
-
-      <section className="cast-section">
-        <h2>Actors</h2>
-
-        <div className="cast-list">
-
-          {actors.map(actor => (
-            <CastCard
-              key={actor.id}
-              person={actor}
-            />
-          ))}
-
-        </div>
-      </section>
-
+        <button 
+        className={category === 'all' ? 'active' : ''}
+        onClick={() => setCategory('actors')}
+        >
+          Actors
+        </button>
+      </div>
+  
+      <div className="cast-list">
+  
+        {filteredCast.map(person => (
+          <CastCard
+            key={person.id + '-' + person.name}
+            person={person}
+          />
+        ))}
+  
+      </div>
     </>
   );
 };
