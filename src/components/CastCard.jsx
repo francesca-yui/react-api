@@ -1,6 +1,17 @@
+
 import './CastCard.css';
 
-export const CastCard = ({ person: { name, birth_year, nationality, biography,  awards, image, known_for }}) => (
+export const CastCard = ({
+  person: {
+    name,
+    birth_year,
+    nationality,
+    biography,
+    awards,
+    image,
+    known_for
+  }
+}) => (
   <div className="cast-card">
 
     <div className="pic">
@@ -9,6 +20,7 @@ export const CastCard = ({ person: { name, birth_year, nationality, biography,  
 
     <div className="info">
       <h2>{name}</h2>
+
       <p>Birth: {birth_year}</p>
       <p>Nationality: {nationality}</p>
 
@@ -21,9 +33,9 @@ export const CastCard = ({ person: { name, birth_year, nationality, biography,  
       </div>
 
       <h3>Known for</h3>
+
       <p>{known_for.join(' • ')}</p>
-      
-      </div>
+    </div>
 
   </div>
 );

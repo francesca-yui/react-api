@@ -40,9 +40,6 @@
 }
 
 .cast-card .info p {
-  display: flex;
-  align-items: center;
-  gap: .25rem;
   margin-top: .5rem;
 }
 
