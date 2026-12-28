@@ -22,7 +22,7 @@ body {
 
 .cast-list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 260px));
+  grid-template-columns: repeat(2, minmax(0, 260px));
   gap: 2rem;
   justify-content: center;
 }

@@ -1,5 +1,7 @@
+
 import { useState, useEffect } from 'react';
 import axios from 'axios';
+
 import { CastCard } from './components/CastCard';
 
 import './App.css';
@@ -33,15 +35,16 @@ export const App = () => {
       });
 
   }, []);
-
+    
   return (
     <>
       <h1>Cast Fetching</h1>
 
       <section className="cast-section">
-        <h2>Actresses</h2>
 
+        <h2>Actresses</h2>
         <div className="cast-list">
+
           {actresses.map(actress => (
             <CastCard
               key={actress.id}
@@ -56,6 +59,7 @@ export const App = () => {
         <h2>Actors</h2>
 
         <div className="cast-list">
+
           {actors.map(actor => (
             <CastCard
               key={actor.id}
