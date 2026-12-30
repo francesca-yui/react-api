@@ -40,6 +40,14 @@ export const App = () => {
     filteredCast = actors;
   }
 
+  const sortedCast = [...filteredCast].sort((a, b) => {
+
+    const surnameA = a.name.split(' ').pop();
+    const surnameB = b.name.split(' ').pop();
+  
+    return surnameA.localeCompare(surnameB, 'it');
+  
+  });
 
   return (
     <>
@@ -51,7 +59,8 @@ export const App = () => {
       />
 
       <div className="cast-list">
-        {filteredCast.map(person => (
+        {sortedCast.map(person => (
+
           <CastCard
             key={person.id + '-' + person.name}
             person={person}
